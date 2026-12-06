@@ -54,3 +54,57 @@ boot.healthy_start_completed(&mut my_watchdog);
 
 Wire constants and the `SoftResetMailbox` type are re-exported from
 `bareboot-protocol` — the single source of truth for the mailbox format.
+
+## Quick start
+
+```toml
+# Cargo.toml — from a workspace that vendors bareboot-protocol,
+# or from crates.io / git once published:
+bareboot-helper = { path = "../bareboot-helper" }
+# bareboot-protocol is pulled in transitively; depend on it directly
+# only if you need mailbox/wire types beyond the helper's re-exports.
+```
+
+```rust
+use bareboot_helper::{BareBootHelper, BootTarget, BUS_TYPE_I2C};
+
+let mut boot = BareBootHelper::new(BootTarget::new(
+    0x0800_0000, // bootloader flash base
+    0x0800_4000, // application base
+    0x2000_8000, // SRAM top
+));
+boot.set_active_bus(BUS_TYPE_I2C, 0x20);
+
+// In your bus ISR/task, on inbound frames:
+if boot.triggered_i2c(frame) {
+    boot.enter(&mut my_handoff); // disarm + mailbox + reset (never returns)
+}
+
+// Once after successful init:
+boot.healthy_start_completed(&mut my_watchdog);
+```
+
+For standalone apps that may run without BareBoot installed, use
+`enter_checked` — it refuses with `NotPresent` instead of resetting when
+no compatible bootloader is verified present.
+
+## Compatibility
+
+`bareboot-helper` is version-locked to `bareboot-protocol`: the mailbox
+layout and bus-type encodings must match the bootloader's expectations
+byte-for-byte. Pin the two crates to compatible revisions (in the
+BareFOC umbrella they are developed and CI-tested together, including a
+Katapult wire-compatibility test).
+
+## Related crates
+
+- `bareboot-protocol` — wire format, frame codec, mailbox (this crate's
+  only dependency; re-exported types are defined there).
+- `barefoc-stm32` / `barefoc-esp32` / `barefoc-rp` / `barefoc-py32` /
+  `barefoc-ch32` (in `barefoc-hal`) — platform `BootloaderHandoff`
+  implementations (reset, disarm, failsafe recovery, watchdog).
+- `bareBoot` — the bootloader firmware itself.
+
+## License
+
+MIT OR Apache-2.0.
