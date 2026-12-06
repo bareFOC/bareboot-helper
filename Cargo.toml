@@ -1,0 +1,16 @@
+[package]
+name = "bareboot-helper"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Transport-agnostic app-side BareBoot client: trigger decoders, entry policies, mailbox re-exports."
+
+[dependencies]
+bareboot-protocol = { path = "../bareBoot/crates/bareboot-protocol" }
+
+[features]
+default = []
+std = []
+
+# Standalone repo: opt out of the umbrella workspace found by walking up.
+[workspace]
