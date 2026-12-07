@@ -3,10 +3,10 @@ name = "bareboot-helper"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-description = "Transport-agnostic app-side BareBoot client: trigger decoders, entry policies, mailbox re-exports."
+description = "Transport-agnostic app-side BareBoot client: thin re-export of bare-commons boot primitives (trigger decoders, entry policies, mailbox)."
 
 [dependencies]
-bareboot-protocol = { path = "../bareBoot/crates/bareboot-protocol" }
+bare-commons = { path = "../bare-commons" }
 
 [features]
 default = []
