@@ -40,7 +40,7 @@ bareboot-protocol = { path = "../bareBoot/crates/bareboot-protocol" }  # transit
 use bareboot_helper::{BareBootHelper, BootTarget, BUS_TYPE_I2C};
 
 // Once the bus address is resolved:
-let mut boot = BareBootHelper::new(BootTarget::new(0x0800_0000, 0x0800_4000, 0x2000_8000));
+let mut boot = BareBootHelper::new(BootTarget::new(0x0800_0000, 0x0800_6000, 0x2000_8000));
 boot.set_active_bus(BUS_TYPE_I2C, node_id);
 
 // In the bus ISR/task, feeding frames from your transport:
@@ -70,7 +70,7 @@ use bareboot_helper::{BareBootHelper, BootTarget, BUS_TYPE_I2C};
 
 let mut boot = BareBootHelper::new(BootTarget::new(
     0x0800_0000, // bootloader flash base
-    0x0800_4000, // application base
+    0x0800_6000, // application base
     0x2000_8000, // SRAM top
 ));
 boot.set_active_bus(BUS_TYPE_I2C, 0x20);
